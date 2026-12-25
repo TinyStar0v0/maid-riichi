@@ -72,9 +72,12 @@ World-space Riichi Mahjong for three or four players, with optional Touhou Littl
     # Optional field describing why the dependency is required or why it is incompatible
     # reason="..."
     # The version range of the dependency
-    # Built and tested against 21.1.268; the API surface used (payload registrar,
-    # RegisterGuiLayersEvent, DeferredRegister, packet distributor) is stable across 21.1.x.
-    versionRange="[${neo_version},)" #mandatory
+    # Theoretical lower bound: every NeoForge API this mod uses (payload registrar + StreamCodec,
+    # RegisterGuiLayersEvent/VanillaGuiLayers, DeferredRegister factory helpers, PacketDistributor,
+    # InputEvent/PlayerInteractEvent/EntityTickEvent, AddPackFindersEvent) exists since the first
+    # 21.1 build; the 21.1 line only ever received bugfixes on top of that API surface.
+    # Built against 21.1.268 (the final release of the MC 1.21.1 line), not as a load gate.
+    versionRange="${neo_version_range}" #mandatory
     # An ordering relationship for the dependency.
     # BEFORE - This mod is loaded BEFORE the dependency
     # AFTER - This mod is loaded AFTER the dependency
