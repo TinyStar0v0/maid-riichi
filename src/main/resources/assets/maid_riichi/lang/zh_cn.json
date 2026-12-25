@@ -227,6 +227,8 @@
   "maid_riichi.message.end_permission": "只有桌主、管理员或有权限的开局者／练习玩家能强制结束。",
   "maid_riichi.message.no_match_to_end": "这张桌子没有正在进行的对局。",
   "maid_riichi.rules.bot_difficulty": "人机对战难度",
+  "maid_riichi.rules.view_title": "牌桌规则（只读）",
+  "maid_riichi.rules.view_unavailable": "暂无桌规数据，靠近牌桌后重试。",
   "maid_riichi.difficulty.off": "关闭",
   "maid_riichi.difficulty.easy": "简单",
   "maid_riichi.difficulty.normal": "普通",
