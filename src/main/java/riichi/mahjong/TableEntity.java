@@ -1,8 +1,13 @@
 package riichi.mahjong;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.*;
@@ -32,6 +37,7 @@ final class TableEntity extends BlockEntity {
     }
     private static final SecureRandom RANDOM=new SecureRandom();
     private static final Gson RECORD_JSON=new GsonBuilder().disableHtmlEscaping().create();
+    private static final Gson RULES_JSON=new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create();
     private static final Logger LOGGER=LogUtils.getLogger();
     private static final Map<MinecraftServer,Tables> SERVER=new WeakHashMap<>();
     private static final class Tables {
@@ -139,7 +145,7 @@ final class TableEntity extends BlockEntity {
                 exportRecord=export;
                 if(MaidSupport.loaded())maidPractice=(q.flags()&2)!=0;
                 else standalone=BotDifficulty.fromId((q.flags()>>>2)&7);
-                setChanged();message(p,"rules_saved");broadcast(l,t,k,r);send(l,p,r,v,false,true);
+                setChanged();writeRulesFile(l);message(p,"rules_saved");broadcast(l,t,k,r);send(l,p,r,v,false,true);
             }catch(IllegalArgumentException ignored){message(p,"rules_invalid");}
             return;
         }
@@ -207,6 +213,41 @@ final class TableEntity extends BlockEntity {
     private boolean canClear(ServerPlayer p,Room r,int i){
         return !p.isSpectator()&&r.game!=null&&r.game.phase()==Game.Phase.FINAL
             &&(i>=0||manager(p)||p.getUUID().equals(r.northStarter));
+    }
+    // ---- Per-table local rule files (config/maid_riichi/tables/<world>/<dim>_<x>_<y>_<z>.json) ----
+    private transient boolean rulesFileOk;
+    /** Save-folder name; keeps two singleplayer worlds with identical coordinates apart. */
+    private String levelFolder(ServerLevel l){
+        try{return l.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize().getFileName().toString();}
+        catch(RuntimeException e){return "unknown";}
+    }
+    private Path rulesFile(ServerLevel l){
+        String dim=l.dimension().location().toString().replace(':','_').replace('/','_');
+        return FMLPaths.GAMEDIR.get().resolve("config").resolve("maid_riichi").resolve("tables").resolve(levelFolder(l))
+            .resolve(dim+"_"+worldPosition.getX()+"_"+worldPosition.getY()+"_"+worldPosition.getZ()+".json");
+    }
+    private void writeRulesFile(ServerLevel l){
+        try{
+            Path f=rulesFile(l);
+            Files.createDirectories(f.getParent());
+            JsonObject json=new JsonObject();
+            json.addProperty("world",levelFolder(l));
+            json.addProperty("dimension",l.dimension().location().toString());
+            JsonArray at=new JsonArray();at.add(worldPosition.getX());at.add(worldPosition.getY());at.add(worldPosition.getZ());
+            json.add("pos",at);
+            json.addProperty("players",rules.seats());json.addProperty("match",rules.match());
+            json.addProperty("redFives",rules.reds());json.addProperty("minimumHan",rules.minimum());
+            json.addProperty("initialPoints",rules.initial());json.addProperty("thinkSeconds",rules.seconds());
+            json.addProperty("hideHands",privacy);json.addProperty("botDifficulty",difficulty().key);
+            json.addProperty("savedAt",Instant.now().toString());
+            Files.writeString(f,RULES_JSON.toJson(json)+System.lineSeparator(),StandardCharsets.UTF_8);
+            rulesFileOk=true;
+        }catch(IOException|SecurityException e){LOGGER.warn("Could not write the maid_riichi table rules file",e);}
+    }
+    private void deleteRulesFile(ServerLevel l){
+        try{Files.deleteIfExists(rulesFile(l));}
+        catch(IOException|SecurityException e){LOGGER.warn("Could not delete the maid_riichi table rules file",e);}
+        rulesFileOk=false;
     }
     private static int humanSeats(Room r){int n=0;for(var m:r.players.values())if(m!=null&&m.human())n++;return n;}
     /** True when the result screen may advance: single real players skip at once, otherwise all humans must vote. */
@@ -287,7 +328,10 @@ final class TableEntity extends BlockEntity {
     private static void changed(Room r,long now){r.seenRevision=r.game.revision();r.botAt=now+12;}
     void tick(ServerLevel l){
         if(!full())return;
-        long time=l.getGameTime();Key k=key(l);Tables t=SERVER.get(l.getServer());Room r=t==null?null:t.rooms.get(k);
+        long time=l.getGameTime();
+        // Guarantee a rules file exists for tables placed before this feature (and after file loss).
+        if(!rulesFileOk&&time%200==0)writeRulesFile(l);
+        Key k=key(l);Tables t=SERVER.get(l.getServer());Room r=t==null?null:t.rooms.get(k);
         if(time%10==0){
             var nearby=l.getPlayers(p->near(p,l));
             if(!nearby.isEmpty()){
@@ -317,7 +361,7 @@ final class TableEntity extends BlockEntity {
         updateViewers(l,t,k,r);
         if(r.game==null&&r.players.isEmpty()&&r.viewers.isEmpty())t.rooms.remove(k);
     }
-    void remove(ServerLevel l){Tables t=SERVER.get(l.getServer());if(t==null)return;Key k=key(l);Room r=t.rooms.remove(k);if(r==null)return;
+    void remove(ServerLevel l){deleteRulesFile(l);Tables t=SERVER.get(l.getServer());if(t==null)return;Key k=key(l);Room r=t.rooms.remove(k);if(r==null)return;
         clearSeats(l,t,k,r);for(var e:List.copyOf(r.viewers.entrySet())){var p=l.getServer().getPlayerList().getPlayer(e.getKey());if(p!=null)close(t,k,r,p,e.getValue());else t.configuring.remove(e.getKey(),k);}
     }
     private void broadcast(ServerLevel l,Tables t,Key k,Room r){r.revision++;updateViewers(l,t,k,r);}
