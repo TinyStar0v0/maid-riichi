@@ -15,7 +15,7 @@ loaderVersion="${loader_version_range}" #mandatory
 license="${mod_license}"
 
 # A URL to refer people to when problems occur with this mod
-#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
+issueTrackerURL="https://github.com/TinyStar0v0/maid-riichi/issues" #optional
 
 # A list of mods - how many allowed here is determined by the individual mod loader
 [[mods]] #mandatory
@@ -33,19 +33,22 @@ displayName="${mod_name}" #mandatory
 #updateJSONURL="https://change.me.example.invalid/updates.json" #optional
 
 # A URL for the "homepage" for this mod, displayed in the mod UI
-#displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
+displayURL="https://github.com/TinyStar0v0/maid-riichi" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
 #logoFile="examplemod.png" #optional
 
 # A text field displayed in the mod UI
-#credits="" #optional
+credits='''东方Project © ZUN（上海爱丽丝幻乐团）。本模组为免费二创作品，与 ZUN／上海爱丽丝幻乐团无隶属、无背书关系。
+感谢 TartaricAcid 的车万女仆（Touhou Little Maid）及其扩展 API。
+牌谱导出兼容天凤 /6/ 回放格式，与天凤无隶属关系。''' #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors=""
+authors="TinyStar0v0"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
+3～4 人的世界内立直麻将，可选车万女仆联动。
 World-space Riichi Mahjong for three or four players, with optional Touhou Little Maid integration.
 '''
 
@@ -69,7 +72,9 @@ World-space Riichi Mahjong for three or four players, with optional Touhou Littl
     # Optional field describing why the dependency is required or why it is incompatible
     # reason="..."
     # The version range of the dependency
-    versionRange="[${neo_version}]" #mandatory
+    # Built and tested against 21.1.268; the API surface used (payload registrar,
+    # RegisterGuiLayersEvent, DeferredRegister, packet distributor) is stable across 21.1.x.
+    versionRange="[${neo_version},)" #mandatory
     # An ordering relationship for the dependency.
     # BEFORE - This mod is loaded BEFORE the dependency
     # AFTER - This mod is loaded AFTER the dependency
@@ -92,9 +97,11 @@ World-space Riichi Mahjong for three or four players, with optional Touhou Littl
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
 
+# Optional integration: the mod runs standalone without Touhou Little Maid.
+# Its declared version on 1.21.1 is the literal string "1.5.4-neoforge+mc1.21.1".
 [[dependencies.${mod_id}]]
     modId="touhou_little_maid"
     type="optional"
-    versionRange="[1.5.4-neoforge+mc1.21.1]"
+    versionRange="[1.5.4-neoforge+mc1.21.1,)"
     ordering="AFTER"
     side="BOTH"
