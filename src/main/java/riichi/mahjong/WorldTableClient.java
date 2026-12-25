@@ -203,6 +203,15 @@ final class WorldTableClient {
                 send(target.snapshot,Wire.REORDER,(holding.from<<8)|target.hit.hand());
             return;
         }
+        // 潜行+空手右键牌桌：打开只读桌规页。放在 available() 之前，第三人称同样可用；
+        // 规则数值本就随 view 快照同步给附近玩家，无需服务端往返，非桌主/非 OP 也能查看。
+        if(button==GLFW.GLFW_MOUSE_BUTTON_RIGHT&&action==GLFW.GLFW_PRESS&&mc.screen==null&&mc.player!=null&&mc.level!=null
+            &&mc.player.isShiftKeyDown()&&mc.player.getMainHandItem().isEmpty()&&mc.player.getOffhandItem().isEmpty()
+            &&mc.hitResult instanceof BlockHitResult bh&&bh.getType()==HitResult.Type.BLOCK&&mc.level.hasChunkAt(bh.getBlockPos())
+            &&mc.level.getBlockState(bh.getBlockPos()).is(Mahjong.TABLE.get())){
+            var s=snapshot(TableBlock.anchor(bh.getBlockPos(),mc.level.getBlockState(bh.getBlockPos())));
+            if(s!=null){event.setCanceled(true);mc.setScreen(new RulesScreen(s.d));return;}
+        }
         if(!available(mc)||mc.player.isSpectator()||action!=GLFW.GLFW_PRESS)return;
         if(button==GLFW.GLFW_MOUSE_BUTTON_RIGHT&&(mc.player.getMainHandItem().is(Mahjong.WRENCH.get())||mc.player.getOffhandItem().is(Mahjong.WRENCH.get())))return;
         if(button==GLFW.GLFW_MOUSE_BUTTON_RIGHT&&mc.hitResult instanceof BlockHitResult block
