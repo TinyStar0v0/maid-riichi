@@ -1,5 +1,9 @@
 # Touhou Little Maid:Riichi
 
+> 📖 **交互与按键速查**：扳手右键 / 潜行右键 / 空手潜行右键、M·H·F1 键位、出牌与各阶段按钮的完整对照表见 **[Wiki.md](Wiki.md)**（中英双语）。
+>
+> **Controls & interactions quick reference** → see **[Wiki.md](Wiki.md)** (bilingual, 中文/English).
+
 ## 安装环境
 - Minecraft Java 版 **1.21.1**、**NeoForge 21.1.268**、**Java 21**。
 - 将模组 JAR 放入 `mods`。联机时，服务端和所有参与者的客户端都要安装同一版本。移除前先收起麻将桌，退出游戏或关闭服务器，再从两端移除 JAR。
