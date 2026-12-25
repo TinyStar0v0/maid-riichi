@@ -227,6 +227,8 @@
   "maid_riichi.message.end_permission": "Only the table owner, an operator, or an eligible match starter or practice player can end this match.",
   "maid_riichi.message.no_match_to_end": "There is no match to end at this table.",
   "maid_riichi.rules.bot_difficulty": "Bot Difficulty",
+  "maid_riichi.rules.view_title": "Table Rules (Read-Only)",
+  "maid_riichi.rules.view_unavailable": "No table rules yet; move closer to the table and try again.",
   "maid_riichi.difficulty.off": "Off",
   "maid_riichi.difficulty.easy": "Easy",
   "maid_riichi.difficulty.normal": "Normal",
