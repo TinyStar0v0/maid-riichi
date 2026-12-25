@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "maid_riichi:block/mahjong_table_legacy"
+    },
+    "part=1": {
+      "model": "maid_riichi:block/mahjong_table_1"
+    },
+    "part=2": {
+      "model": "maid_riichi:block/mahjong_table_2"
+    },
+    "part=3": {
+      "model": "maid_riichi:block/mahjong_table_3"
+    },
+    "part=4": {
+      "model": "maid_riichi:block/mahjong_table_4"
+    },
+    "part=5": {
+      "model": "maid_riichi:block/mahjong_table_5"
+    },
+    "part=6": {
+      "model": "maid_riichi:block/mahjong_table_6"
+    },
+    "part=7": {
+      "model": "maid_riichi:block/mahjong_table_7"
+    },
+    "part=8": {
+      "model": "maid_riichi:block/mahjong_table_8"
+    },
+    "part=9": {
+      "model": "maid_riichi:block/mahjong_table_9"
+    }
+  }
+}

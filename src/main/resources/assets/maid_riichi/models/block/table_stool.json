@@ -1,0 +1,16 @@
+{
+  "parent": "maid_riichi:block/mahjong_table_legacy",
+  "transform": {
+    "origin": "corner",
+    "scale": [
+      0.625,
+      0.9375,
+      0.625
+    ],
+    "translation": [
+      0.1875,
+      0,
+      0.1875
+    ]
+  }
+}

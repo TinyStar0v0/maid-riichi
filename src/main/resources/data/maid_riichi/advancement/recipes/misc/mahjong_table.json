@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_component": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:green_wool"
+            ]
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "maid_riichi:mahjong_table"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_component",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "maid_riichi:mahjong_table"
+    ]
+  }
+}
