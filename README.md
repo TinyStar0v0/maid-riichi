@@ -91,6 +91,7 @@
 ## 许可与鸣谢
 - 本仓库代码以 **GPL-3.0（或更新版本）许可证**发布（见 `LICENSE`）。
 - 牌面贴图、桌体材质等美术素材版权归作者所有，不在 GPL 授权范围内。
+- 对东方 Project 与车万女仆（TartaricAcid）的权利与许可声明见 [NOTICE.md](NOTICE.md)。
 - 本模组为免费 unofficial 二创作品，与东方 Project（ZUN / 上海爱丽丝幻乐团）无隶属、无背书关系；代码未使用东方 Project 或车万女仆的任何素材。
 - 感谢 TartaricAcid 的车万女仆（Touhou Little Maid）及其扩展 API。
 - 牌谱导出兼容天凤 /6/ 回放格式，与天凤无隶属关系。
